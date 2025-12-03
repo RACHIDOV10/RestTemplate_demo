@@ -1,0 +1,22 @@
+server:
+  port: 8888  # Port unique pour la Gateway
+
+spring:
+  application:
+    name: gateway-service  # nom unique et cohérent pour Eureka
+  cloud:
+    discovery:
+      enabled: true
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+
+eureka:
+  instance:
+    hostname: localhost
+    prefer-ip-address: true  # important pour éviter conflit hostname
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
